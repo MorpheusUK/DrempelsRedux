@@ -1,0 +1,57 @@
+# Local chat handoff (intentionally not committed)
+/HANDOFF.md
+
+# Generated builds, portable packages, installers, and validation artifacts
+/build/
+/out/
+/cmake-build-*/
+
+# In-source CMake/CTest output and machine-specific presets
+/CMakeFiles/
+/CMakeCache.txt
+/CMakeScripts/
+/cmake_install.cmake
+/CTestTestfile.cmake
+/Testing/
+/install_manifest.txt
+/CMakeUserPresets.json
+
+# Visual Studio local state and resource-editor cache
+.vs/
+*.suo
+*.user
+*.userosscache
+*.VC.db
+*.VC.opendb
+*.aps
+
+# Compiled objects, binaries, libraries, and debug intermediates
+*.obj
+*.o
+*.exe
+*.scr
+*.dll
+*.lib
+*.a
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.ipch
+*.pch
+*.res
+*.tlog
+
+# Runtime diagnostics, crash dumps, and editor temporary files
+*.log
+*.dmp
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

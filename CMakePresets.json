@@ -1,0 +1,9 @@
+{
+  "version": 6,
+  "configurePresets": [{"name":"windows-x64","generator":"Visual Studio 17 2022","architecture":"x64","binaryDir":"${sourceDir}/build","cacheVariables":{"DARKMODELIB_ROOT":"I:/darkmodelib"}}],
+  "buildPresets": [
+    {"name":"release","configurePreset":"windows-x64","configuration":"Release","jobs":1,"nativeToolOptions":["/nr:false"]},
+    {"name":"installer","configurePreset":"windows-x64","configuration":"Release","targets":["installer"],"jobs":1,"nativeToolOptions":["/nr:false"]}
+  ],
+  "testPresets": [{"name":"release","configurePreset":"windows-x64","configuration":"Release","output":{"outputOnFailure":true}}]
+}

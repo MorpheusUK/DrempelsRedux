@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Drempels Redux v2.0 — modified 2026-11-24.
+// Modifications copyright (c) 2026 MorpheusUK.
+// All rights reserved, subject to the GNU GPL version 3.
+// Original Drempels copyright (c) 2000-2005 Ryan M. Geiss.
+// See COPYING and LICENSE.md; third-party notices remain unchanged.
+
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+IDI_DREMPELS ICON "../resources/drempels.ico"
+IDD_SETTINGS DIALOGEX 0,0,340,271
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Drempels Redux v2.0 settings"
+FONT 9,"Segoe UI"
+BEGIN
+ LTEXT "Texture folder",-1,12,12,200,12
+ EDITTEXT IDC_FOLDER,12,27,257,14,ES_AUTOHSCROLL
+ PUSHBUTTON "Browse...",IDC_BROWSE,275,26,53,16
+ LTEXT "Display mode",-1,12,52,100,12
+ COMBOBOX IDC_MODE,133,50,195,70,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+ LTEXT "Monitor",-1,12,76,100,12
+ COMBOBOX IDC_MONITOR,133,74,195,80,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+ LTEXT "Rendering resolution",-1,12,100,115,12
+ COMBOBOX IDC_QUALITY,133,98,195,100,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+ LTEXT "Frame rate",-1,12,124,110,12
+ COMBOBOX IDC_FPS,133,122,195,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+ LTEXT "Maximum texture dimension",-1,12,148,120,12
+ COMBOBOX IDC_TEXTURE_SIZE,133,146,195,80,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+ LTEXT "Appearance",-1,12,172,110,12
+ COMBOBOX IDC_THEME,133,170,195,60,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+ LTEXT "Motion blur (0-10)",-1,12,196,115,12
+ EDITTEXT IDC_BLUR,133,194,35,14,ES_NUMBER | ES_AUTOHSCROLL
+ LTEXT "Change image every (seconds)",-1,12,219,120,12
+ EDITTEXT IDC_INTERVAL,133,217,35,14,ES_NUMBER | ES_AUTOHSCROLL
+ AUTOCHECKBOX "Blend texture edges",IDC_SEAMLESS,188,196,140,14
+ LTEXT "Desktop mode pauses behind fullscreen apps.",IDC_STATUS,188,216,140,24
+ PUSHBUTTON "About...",IDC_ABOUT,12,246,56,17
+ DEFPUSHBUTTON "Save",IDOK,218,246,52,17
+ PUSHBUTTON "Cancel",IDCANCEL,276,246,52,17
+END
+
+IDD_ABOUT DIALOGEX 0,0,350,180
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About Drempels Redux"
+FONT 9,"Segoe UI"
+BEGIN
+ LTEXT "Drempels Redux v2.0",-1,12,12,326,16
+ LTEXT "© 2026 MorpheusUK. All rights reserved, subject to GNU GPL v3.0.",-1,12,35,326,26
+ LTEXT "Originally created by Ryan M. Geiss.\nOriginal Drempels © 2000–2005 Ryan M. Geiss.",-1,12,66,326,27
+ LTEXT "This modified version is free software under GNU GPL v3.0. You may redistribute and modify it under that licence.",-1,12,100,326,28
+ LTEXT "This program comes with ABSOLUTELY NO WARRANTY.",-1,12,133,326,13
+ PUSHBUTTON "View licence",IDC_LICENSE,12,156,70,17
+ DEFPUSHBUTTON "Close",IDOK,280,156,58,17
+END
