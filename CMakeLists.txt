@@ -51,6 +51,7 @@ install(TARGETS drempels drempels_saver RUNTIME DESTINATION .)
 install(FILES third_party/doctest/LICENSE.txt DESTINATION licenses RENAME doctest-MIT.txt)
 install(FILES modern/Drempels-notice.txt DESTINATION licenses)
 install(FILES README.md COPYING LICENSE.md DESTINATION .)
+install(DIRECTORY docs/ DESTINATION docs FILES_MATCHING PATTERN "*.md")
 install(DIRECTORY resources/textures/ DESTINATION textures FILES_MATCHING PATTERN "*.jpg")
 install(FILES "${DARKMODELIB_ROOT}/LICENSE.md" DESTINATION licenses RENAME darkmodelib-MPL.txt)
 install(FILES "${DARKMODELIB_ROOT}/LICENSE-MIT.md" DESTINATION licenses RENAME darkmodelib-MIT.txt)
@@ -73,3 +74,7 @@ if(INNO_SETUP_COMPILER)
     COMMENT "Building Drempels Redux installation wizard"
     VERBATIM)
 endif()
+
+# Preserve README links in developer runtime folders as well as distributions.
+add_custom_command(TARGET drempels POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory
+  "${CMAKE_CURRENT_SOURCE_DIR}/docs" "$<TARGET_FILE_DIR:drempels>/docs")

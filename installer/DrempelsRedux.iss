@@ -51,6 +51,7 @@ Source: "{#PackageDir}\DrempelsRedux.scr"; DestDir: "{sys}"; Flags: ignoreversio
 Source: "{#PackageDir}\COPYING"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PackageDir}\LICENSE.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PackageDir}\README.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#PackageDir}\docs\*.md"; DestDir: "{app}\docs"; Flags: ignoreversion
 Source: "{#PackageDir}\textures\*.jpg"; DestDir: "{app}\textures"; Flags: ignoreversion
 Source: "{#PackageDir}\licenses\*"; DestDir: "{app}\licenses"; Flags: ignoreversion
 
@@ -96,3 +97,4 @@ begin
   { Also guard silent installs: never silently skip a requested registration. }
   Result := ScreenSaverScopeError;
 end;
+
