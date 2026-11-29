@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Drempels Redux v2.0 — modified 2026-11-24.
+// Drempels Redux v2.0.1 — modified 2026-11-29.
 // Modifications copyright (c) 2026 MorpheusUK.
 // All rights reserved, subject to the GNU GPL version 3.
 // Original Drempels copyright (c) 2000-2005 Ryan M. Geiss.
@@ -56,7 +56,7 @@ TEST_CASE("invalid preview handle exits cleanly instead of becoming wallpaper") 
     REQUIRE(child.start(L"/p 0"));
     CHECK(child.wait(5000) == 2);
 }
-TEST_CASE("application and screensaver identify as Drempels Redux v2.0") {
+TEST_CASE("application and screensaver identify as Drempels Redux v2.0.1") {
     wchar_t ownPath[32768]{};
     GetModuleFileNameW(nullptr, ownPath, 32768);
     auto folder = std::filesystem::path(ownPath).parent_path();
@@ -71,7 +71,7 @@ TEST_CASE("application and screensaver identify as Drempels Redux v2.0") {
         REQUIRE(VerQueryValueW(data.data(), L"\\", reinterpret_cast<void **>(&fixed), &bytes) != FALSE);
         REQUIRE(bytes >= sizeof(VS_FIXEDFILEINFO));
         CHECK(fixed->dwFileVersionMS == 0x00020000);
-        CHECK(fixed->dwFileVersionLS == 0);
+        CHECK(fixed->dwFileVersionLS == 0x00010000);
         wchar_t *product = nullptr;
         UINT length = 0;
         REQUIRE(VerQueryValueW(data.data(), L"\\StringFileInfo\\040904b0\\ProductName",
@@ -117,3 +117,4 @@ TEST_CASE("screensaver preview accepts a pointer sized parent and exits cleanly"
     }
     DestroyWindow(parent);
 }
+

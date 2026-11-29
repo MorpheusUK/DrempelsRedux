@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Drempels Redux v2.0 — modified 2026-11-24.
+// Drempels Redux v2.0.1 — modified 2026-11-29.
 // Modifications copyright (c) 2026 MorpheusUK.
 // All rights reserved, subject to the GNU GPL version 3.
 // Original Drempels copyright (c) 2000-2005 Ryan M. Geiss.
@@ -11,7 +11,7 @@
 IDI_DREMPELS ICON "../resources/drempels.ico"
 IDD_SETTINGS DIALOGEX 0,0,340,271
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
-CAPTION "Drempels Redux v2.0 settings"
+CAPTION "Drempels Redux v2.0.1 settings"
 FONT 9,"Segoe UI"
 BEGIN
  LTEXT "Texture folder",-1,12,12,200,12
@@ -40,16 +40,21 @@ BEGIN
  PUSHBUTTON "Cancel",IDCANCEL,276,246,52,17
 END
 
-IDD_ABOUT DIALOGEX 0,0,350,180
+IDD_ABOUT DIALOGEX 0,0,350,164
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "About Drempels Redux"
 FONT 9,"Segoe UI"
 BEGIN
- LTEXT "Drempels Redux v2.0",-1,12,12,326,16
- LTEXT "© 2026 MorpheusUK. All rights reserved, subject to GNU GPL v3.0.",-1,12,35,326,26
- LTEXT "Originally created by Ryan M. Geiss.\nOriginal Drempels © 2000–2005 Ryan M. Geiss.",-1,12,66,326,27
- LTEXT "This modified version is free software under GNU GPL v3.0. You may redistribute and modify it under that licence.",-1,12,100,326,28
- LTEXT "This program comes with ABSOLUTELY NO WARRANTY.",-1,12,133,326,13
- PUSHBUTTON "View licence",IDC_LICENSE,12,156,70,17
- DEFPUSHBUTTON "Close",IDOK,280,156,58,17
+ // Header: three consecutive lines, with the normal dialog font.
+ LTEXT "Drempels Redux v2.0.1",-1,12,12,326,10
+ LTEXT "Website:",IDC_WEBSITE_LABEL,12,22,34,12
+ CONTROL "<a href=""https://github.com/MorpheusUK/DrempelsRedux"">https://github.com/MorpheusUK/DrempelsRedux</a>",IDC_WEBSITE_LINK,"SysLink",WS_TABSTOP,49,21,289,14
+ LTEXT "© 2026 MorpheusUK. All rights reserved, subject to GNU GPL v3.0.",-1,12,32,326,12
+ // One blank line separates the single-spaced text blocks.
+ LTEXT "Originally created by Ryan M. Geiss.\nOriginal Drempels © 2000–2005 Ryan M. Geiss.",-1,12,52,326,22
+ LTEXT "This modified version is free software under GNU GPL v3.0. You may redistribute and modify it under that licence.",-1,12,82,326,22
+ LTEXT "This program comes with ABSOLUTELY NO WARRANTY.",-1,12,114,326,12
+ PUSHBUTTON "View licence",IDC_LICENSE,12,140,70,17
+ DEFPUSHBUTTON "Close",IDOK,280,140,58,17
 END
+

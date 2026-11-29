@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Drempels Redux v2.0 — modified 2026-11-24.
+// Drempels Redux v2.0.1 — modified 2026-11-29.
 // Modifications copyright (c) 2026 MorpheusUK.
 // All rights reserved, subject to the GNU GPL version 3.
 // Original Drempels copyright (c) 2000-2005 Ryan M. Geiss.
@@ -434,7 +434,7 @@ void tray(bool add) {
         data.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
         data.uCallbackMessage = trayMessage;
         data.hIcon = LoadIconW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(IDI_DREMPELS));
-        wcscpy_s(data.szTip, L"Drempels Redux v2.0 — right-click for controls");
+        wcscpy_s(data.szTip, L"Drempels Redux v2.0.1 — right-click for controls");
         trayAdded = Shell_NotifyIconW(NIM_ADD, &data) != FALSE;
     } else {
         Shell_NotifyIconW(NIM_DELETE, &data);
@@ -476,7 +476,22 @@ void trayMenu() {
     PostMessageW(window, WM_NULL, 0, 0);
 }
 INT_PTR CALLBACK aboutProc(HWND hwnd, UINT message, WPARAM wp, LPARAM lp) {
+    if (message == WM_NOTIFY) {
+        const auto *notification = reinterpret_cast<const NMHDR *>(lp);
+        if (notification && notification->idFrom == IDC_WEBSITE_LINK &&
+            (notification->code == NM_CLICK || notification->code == NM_RETURN)) {
+            constexpr wchar_t website[] = L"https://github.com/MorpheusUK/DrempelsRedux";
+            if (reinterpret_cast<INT_PTR>(
+                    ShellExecuteW(hwnd, L"open", website, nullptr, nullptr, SW_SHOWNORMAL)) <= 32)
+                MessageBoxW(hwnd, L"Unable to open the website in your default browser.", L"Drempels Redux",
+                            MB_OK | MB_ICONINFORMATION);
+            return TRUE;
+        }
+    }
     if (message == WM_INITDIALOG) {
+        // Keep the label as ordinary dialog text; only the URL is interactive.
+        const auto font = SendMessageW(GetDlgItem(hwnd, IDC_WEBSITE_LABEL), WM_GETFONT, 0, 0);
+        SendDlgItemMessageW(hwnd, IDC_WEBSITE_LINK, WM_SETFONT, font, TRUE);
         applyTheme(hwnd);
         return TRUE;
     }
@@ -941,7 +956,7 @@ int run(HINSTANCE instance) {
     controller = CreateWindowExW(WS_EX_TOOLWINDOW, controlClass.lpszClassName, L"Drempels Redux controller",
                                  WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, instance, nullptr);
     window =
-        CreateWindowExW(WS_EX_APPWINDOW, cls.lpszClassName, L"Drempels Redux v2.0 — F1 settings • H help",
+        CreateWindowExW(WS_EX_APPWINDOW, cls.lpszClassName, L"Drempels Redux v2.0.1 — F1 settings • H help",
                         mode == Mode::preview ? WS_CHILD : WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT,
                         960, 600, previewParent, nullptr, instance, nullptr);
     if (!window)
@@ -1049,7 +1064,7 @@ int run(HINSTANCE instance) {
             }
             if (showFps && frames % 30 == 0) {
                 auto title =
-                    L"Drempels Redux v2.0 — " + std::to_wstring(engine->width()) + L" x " +
+                    L"Drempels Redux v2.0.1 — " + std::to_wstring(engine->width()) + L" x " +
                     std::to_wstring(engine->height()) + L" — " +
                     std::to_wstring(int(std::lround(measuredFps))) + L" FPS (limit " +
                     std::to_wstring(
@@ -1109,7 +1124,8 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
     HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     if (FAILED(hr))
         return 1;
-    INITCOMMONCONTROLSEX controls{sizeof(controls), ICC_STANDARD_CLASSES | ICC_WIN95_CLASSES};
+    INITCOMMONCONTROLSEX controls{sizeof(controls),
+                                  ICC_STANDARD_CLASSES | ICC_WIN95_CLASSES | ICC_LINK_CLASS};
     InitCommonControlsEx(&controls);
     // Diagnostics are optional and remain alongside a writable portable
     // installation.
@@ -1127,3 +1143,4 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
     CoUninitialize();
     return result;
 }
+

@@ -4,7 +4,7 @@
 
 Drempels Redux brings Ryan M. Geiss's classic Drempels effects to modern Windows. It turns still images into flowing, psychedelic patterns that you can enjoy on your desktop, in a normal window, or as a fullscreen screensaver.
 
-Version **2.0** is a native 64-bit Win32 application. It preserves the original animation behaviours while replacing the legacy assembly and DirectDraw display code with portable C++ and Direct3D 11.
+Version **2.0.1** is a native 64-bit Win32 application. It preserves the original animation behaviours while replacing the legacy assembly and DirectDraw display code with portable C++ and Direct3D 11.
 
 ## Features
 
@@ -29,7 +29,7 @@ Check this repository's **Releases** section for published binary packages, or [
 
 ### Installer
 
-Run `DrempelsRedux-2.0.0-Setup-x64.exe` and choose a per-user or all-users installation.
+Run `DrempelsRedux-2.0.1-Setup-x64.exe` and choose a per-user or all-users installation.
 
 To make Drempels Redux appear in Windows **Screen Saver Settings**, choose **Install for all users**, then select **Register the screensaver with Windows**. Registration makes it available for selection; it does not automatically enable it or change your timeout or password settings. Select and configure it yourself in Windows Screen Saver Settings after installation.
 
@@ -123,3 +123,4 @@ Drempels Redux is free software under the **GNU General Public License, version 
 Drempels Redux is provided **as is, without warranty**, to the extent permitted by applicable law. This includes no implied warranty of merchantability or fitness for a particular purpose. The limitation of liability in sections 15–17 of the [GNU GPL v3](COPYING) applies, subject to applicable law and any written agreement.
 
 This summary does not add restrictions to your GPL rights or override the full licence terms.
+

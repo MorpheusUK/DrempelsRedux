@@ -75,7 +75,7 @@ cmake --preset windows-x64 -D DARKMODELIB_ROOT="C:/path/to/darkmodelib" -D INNO_
 cmake --build --preset installer
 ```
 
-The installer target first stages the current install-rule payload in `build/installer/staging/Release/`, then compiles `installer/DrempelsRedux.iss`. The resulting wizard is `build/installer/DrempelsRedux-2.0.0-Setup-x64.exe` for version 2.0.0.
+The installer target first stages the current install-rule payload in `build/installer/staging/Release/`, then compiles `installer/DrempelsRedux.iss`. The resulting wizard is `build/installer/DrempelsRedux-2.0.1-Setup-x64.exe` for version 2.0.1.
 
 The wizard uses `WizardStyle=modern dynamic`, the application icon, and a stable AppId for upgrades. It offers per-user or all-users installation and does not silently reuse the previous privilege mode. The optional screensaver task is always visible; both interactive and silent installation paths reject it in per-user mode. Only an all-users install may copy the launcher to the native Windows system directory and write the 64-bit HKLM installation-path entry. Uninstall removes those recorded items.
 
@@ -114,4 +114,5 @@ Short post-optimization tests on a 2560 × 1440 monitor running at 120 Hz measur
 For historical comparison, an earlier build measured approximately 8.5 ms at 640 × 360, 18.8 ms at 960 × 540, 32.7 ms at 1280 × 720, and 128 ms at native 2560 × 1440. Those figures predate sampler optimization and floating-point feedback and should not be presented as current benchmarks.
 
 Use `/benchmark` for CPU timings and `/smoke-test /fps 120` for a bounded display test. The smoke test deliberately ignores desktop occlusion so the rendering path runs. `/capture FILE.png` saves the internal CPU frame rather than a screenshot of the fully composed desktop.
+
 

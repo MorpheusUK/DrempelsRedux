@@ -1,4 +1,4 @@
-# Drempels Redux v2.0 — licensing and attribution
+# Drempels Redux v2.0.1 — licensing and attribution
 
 Modifications © 2026 MorpheusUK. All rights reserved, subject to the GNU General Public License, version 3.0.
 
@@ -27,3 +27,4 @@ When conveying binaries, comply with GPL v3's Corresponding Source requirements.
 - The original Drempels icon, bundled textures, and historical readme retain their existing attribution and notices; the 2026 copyright notice does not claim authorship of them.
 
 The retained historical documents and third-party files are not rebranded or relicensed by the Redux copyright notice.
+

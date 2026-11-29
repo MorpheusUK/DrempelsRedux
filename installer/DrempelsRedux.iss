@@ -1,7 +1,7 @@
 ; SPDX-License-Identifier: GPL-3.0-only
-; Drempels Redux v2.0 installer, copyright (c) 2026 MorpheusUK.
+; Drempels Redux v2.0.1 installer, copyright (c) 2026 MorpheusUK.
 #ifndef AppVersion
-  #define AppVersion "2.0.0"
+  #define AppVersion "2.0.1"
 #endif
 #ifndef PackageDir
   #define PackageDir "..\out\DrempelsRedux"
@@ -97,4 +97,5 @@ begin
   { Also guard silent installs: never silently skip a requested registration. }
   Result := ScreenSaverScopeError;
 end;
+
 

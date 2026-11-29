@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# Drempels Redux v2.0; modified 2026-11-24, copyright (c) 2026 MorpheusUK.
+# Drempels Redux v2.0.1; modified 2026-11-29, copyright (c) 2026 MorpheusUK.
 # All rights reserved, subject to GNU GPL v3.0. See COPYING and LICENSE.md.
 cmake_minimum_required(VERSION 3.24)
-project(DrempelsRedux VERSION 2.0.0 LANGUAGES CXX RC)
+project(DrempelsRedux VERSION 2.0.1 LANGUAGES CXX RC)
 if(NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
   message(FATAL_ERROR "Drempels Redux requires 64-bit Windows. Configure with -A x64.")
 endif()
@@ -78,3 +78,4 @@ endif()
 # Preserve README links in developer runtime folders as well as distributions.
 add_custom_command(TARGET drempels POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory
   "${CMAKE_CURRENT_SOURCE_DIR}/docs" "$<TARGET_FILE_DIR:drempels>/docs")
+

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Drempels Redux v2.0 — modified 2026-11-24.
+// Drempels Redux v2.0.1 — modified 2026-11-29.
 // Modifications copyright (c) 2026 MorpheusUK.
 // All rights reserved, subject to the GNU GPL version 3.
 // Original Drempels copyright (c) 2000-2005 Ryan M. Geiss.
@@ -45,7 +45,7 @@ BEGIN
    VALUE "OriginalFilename", "DrempelsRedux.exe"
 #endif
    VALUE "ProductName", REDUX_PRODUCT_NAME
-   VALUE "ProductVersion", "2.0"
+   VALUE "ProductVersion", REDUX_VERSION
   END
  END
  BLOCK "VarFileInfo"
@@ -53,3 +53,4 @@ BEGIN
   VALUE "Translation", 0x0409, 1200
  END
 END
+
